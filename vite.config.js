@@ -41,9 +41,10 @@ export default defineConfig(({ mode }) => {
           const url = new URL(origin)
           if (!['http:', 'https:'].includes(url.protocol))
             throw Error('Expected HTTP(S) public origin')
+          if (!url.pathname.endsWith('/')) url.pathname += '/'
           return html.replaceAll(
-            'content="/art/astralinks.jpg"',
-            'content="' + url.origin + '/art/astralinks.jpg"',
+            /content="(?:\.\/|\/)art\/astralinks\.jpg"/g,
+            'content="' + new URL('art/astralinks.jpg', url).href + '"',
           )
         },
         generateBundle() {
