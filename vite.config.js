@@ -7,6 +7,7 @@ const proxy = { '/api': target, '/socket': { target, ws: true } }
 const notices = [
   'LICENSE',
   'node_modules/three/LICENSE',
+  'public/fonts/OFL-NotoSansKR.txt',
   ...['barlow', 'barlow-condensed', 'archivo-black', 'space-mono'].map(
     (name) => 'node_modules/@fontsource/' + name + '/LICENSE',
   ),
@@ -14,6 +15,7 @@ const notices = [
 export default defineConfig(({ mode }) => {
   const features = localFeatures(mode)
   return {
+    base: mode === 'standalone' ? './' : '/',
     define: {
       'import.meta.env.VITE_HOLE_ART': JSON.stringify(readdirSync('public/golf/holes')),
       'import.meta.env.VITE_LAN': JSON.stringify(features.lan),
