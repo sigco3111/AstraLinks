@@ -27,7 +27,7 @@ try {
     true,
   )
   assert.equal(await page.locator('#lan,#builder,#editor,#holePreview').count(), 0)
-  assert.equal(await page.textContent('#soloLabel'), 'Play challenge')
+  assert.equal(await page.textContent('#soloLabel'), '기록 도전 시작')
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
   await page.locator('#carousel').waitFor()
@@ -36,15 +36,15 @@ try {
   await page.tap('#solo')
   await page.locator('#game').waitFor()
   assert.match(await page.textContent('#wind'), /12 mph/)
-  assert.equal(await page.textContent('#holeLabel'), 'Stormbreak Cove')
+  assert.equal(await page.textContent('#holeLabel'), '스톰브레이크 코브')
   await page.tap('#exitGame')
   await page.locator('#modalActions button').last().tap()
   await page.tap('#practice')
   await page.tap('#practiceRoutes button[value=back]')
   await page.locator('#choices button').nth(4).tap()
   assert.ok(await page.locator('#game').isVisible())
-  assert.equal(await page.textContent('#holeLabel'), 'The Bellows')
-  assert.match(await page.textContent('#holeStats'), /14.*PRACTICE/)
+  assert.equal(await page.textContent('#holeLabel'), '풀무 협곡')
+  assert.match(await page.textContent('#holeStats'), /14.*연습/)
   assert.deepEqual(errors, [])
   console.log(
     'PASS standalone build, keyboard menu, direct practice and same-wind challenge with no server requests',
