@@ -1,7 +1,8 @@
+import { koName, koShot, koWind } from './ko.js'
 import { createOnline } from './online.js'
 import { dailyHole } from './daily.js'
 import { addSharing, sharedWind } from './share.js'
-import { savedSolo, saveSolo, savedRanked, saveRanked, formatHoleProgress } from './progress.js'
+import { savedSolo, saveSolo, savedRanked, saveRanked } from './progress.js'
 import { broadcast } from './broadcast.js'
 import { rememberShot } from './highlights.js'
 import {
@@ -74,18 +75,23 @@ let ranked = null,
   sharedWinds = null
 $('rankings').hidden = !boardsEnabled
 $('daily').hidden = !boardsEnabled
+function koProgress(course, index) {
+  const hole = holeNumber(course, index)
+  const total = course.holes.length
+  return hole === index + 1 ? `홀 ${hole} / ${total}` : `홀 ${hole} (${index + 1}/${total})`
+}
 function refreshLobby() {
   const saved = savedSolo()
   $('resume').hidden = !saved
   if (saved)
     $('resume').textContent =
-      'Resume ' + saved.course.name + ' · ' + formatHoleProgress(saved.course, saved.round.hole)
+      "이어하기 · " + koName(saved.course.name) + ' · ' + koProgress(saved.course, saved.round.hole)
   const savedRank = boardsEnabled ? savedRanked() : null
   $('resumeRanked').hidden = !savedRank
   if (savedRank)
     $('resumeRanked').textContent =
-      'Resume ranked ' + savedRank.course.name + ' · ' + formatHoleProgress(savedRank.course, savedRank.hole)
-  $('dailyName').textContent = dailyHole().hole.name
+      "랭킹 이어하기 · " + koName(savedRank.course.name) + ' · ' + koProgress(savedRank.course, savedRank.hole)
+  $('dailyName').textContent = koName(dailyHole().hole.name)
 }
 function handleFocusLoss(hidden) {
   if (!swingState) return
@@ -223,8 +229,8 @@ if (sharedWinds) {
   const target = Number(params.get('beat'))
   if (Number.isInteger(target) && target >= 1 && target <= 12 * course.holes.length) {
     challengeTarget = target
-    $('selectionMode').textContent = 'Challenge  /  Beat ' + target + (target === 1 ? ' stroke' : ' strokes')
-    $('soloLabel').textContent = 'Play challenge'
+    $('selectionMode').textContent = "기록 도전  /  목표 " + target + '타'
+    $('soloLabel').textContent = "기록 도전 시작"
   }
 }
 refreshLobby()
@@ -313,7 +319,7 @@ if (builderEnabled) {
     (id) => {
       menu.load(id)
       switchScreen('lobby')
-      $('message').textContent = 'Course saved. Ready to tee off.'
+      $('message').textContent = "코스를 저장했습니다. 이제 라운드를 시작할 수 있어요."
     },
     () => switchScreen('lobby'),
   )
@@ -336,7 +342,7 @@ function playingSurface() {
     scene.applyQuality(renderGuard.tier())
   } catch (e) {
     console.error(e)
-    leave('The 3D course needs WebGL 2. Enable browser hardware acceleration and reopen AstraLinks.')
+    leave("3D 코스를 표시하려면 WebGL 2가 필요합니다. 브라우저에서 그래픽 가속을 켜고 AstraLinks를 다시 열어 주세요.")
     return false
   }
   renderGuard.markInteractive(performance.now())
@@ -360,7 +366,7 @@ const tv = broadcast(() => scene, (reel) => {
 $('topShots').onclick = async () => {
   const gen = ++launchGeneration
   $('topShots').disabled = true
-  $('message').textContent = 'Loading Top Shots…'
+  $('message').textContent = "명장면을 불러오는 중…"
   const clips = boardsEnabled ? await topShots().catch(() => []) : []
   $('topShots').disabled = false
   if (gen !== launchGeneration) return
@@ -394,7 +400,7 @@ function updateControls() {
   if ($('club').disabled) bag.close()
   const flyoverButton = $('flyover')
   flyoverButton.disabled = Boolean(lab) || !canPreview() || Boolean(swingState)
-  flyoverButton.querySelector('span').textContent = flyoverStart === null ? 'Fly over hole' : 'End flyover'
+  flyoverButton.querySelector('span').textContent = flyoverStart === null ? "홀 둘러보기" : "둘러보기 종료"
 }
 function stopFlyover() {
   if (flyoverStart === null) return
@@ -414,9 +420,9 @@ function updateSwing(position = CENTER, shownPower = suggestedPower) {
   if (meter.dataset.phase !== phase) {
     meter.dataset.phase = phase
     const [label, hint, action] = {
-      idle: ['Swing timing', 'Tap / Space · Gold then green', 'Start swing'],
-      power: ['Backswing', 'Set power at the gold tick', 'Set power'],
-      strike: ['Downswing', 'Press at the green line', 'Strike ball'],
+      idle: ["스윙 타이밍", "탭 / 스페이스 · 금색, 초록색 순서", "스윙 시작"],
+      power: ["백스윙", "금색 눈금에서 힘을 정하세요", "힘 결정"],
+      strike: ["다운스윙", "초록색 선에서 누르세요", "공 치기"],
     }[phase]
     $('swingPhase').textContent = label
     $('swingHint').textContent = hint
@@ -424,7 +430,7 @@ function updateSwing(position = CENTER, shownPower = suggestedPower) {
   }
   $('swingNeedle').style.left = position * 100 + '%'
   const percent = Math.round(shownPower * 100) + '%'
-  $('powerVal').value = phase === 'idle' ? percent + ' suggested' : percent
+  $('powerVal').value = phase === 'idle' ? percent + " 권장" : percent
 }
 function resetSwing(hint) {
   const wasSwinging = Boolean(swingState)
@@ -453,9 +459,9 @@ function readout() {
   const rounded = club === 5 ? Math.round(degrees * 2) / 2 : Math.round(degrees)
   $('angle').value = (((rounded % 360) + 540) % 360) - 180 + '°'
   const wind = windAt(round)
-  const compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
+  const compass = koWind
   const direction = compass[(Math.round((wind.heading * 4) / Math.PI) + 8) % 8]
-  $('wind').textContent = wind.mph + ' mph toward ' + direction
+  $('wind').textContent = direction + ' 방향 · ' + wind.mph + ' mph'
   $('windArrow').style.transform = 'rotate(' + (wind.heading - aim) + 'rad)'
   if (!flight) {
     const ball = player().ball,
@@ -474,15 +480,15 @@ function readout() {
     }
     if (reading) {
       hud.show(h, ball, aim, (x, z) => scene.elevationAt({ x, z }), player().strokes + 1)
-      if (hud.settings.feet) $('clubRange').textContent = Math.round(yards * 3) + ' ft'
+      if (hud.settings.feet) $('clubRange').textContent = Math.round(yards * 3) + "피트"
     }
     chart.aim(h, ball, aim, yards, club === 5, orient)
     $('radar').setAttribute(
       'aria-label',
       club === 5
-        ? 'Green with ' + (reading && !hud.settings.arrows ? '' : 'downhill arrows and ') +
-          'straight putt line' + (orient ? ', cup above ball' : '')
-        : 'Full ' + clubs[club].name + ' line, ' + Math.round(yards) + ' yards without wind',
+        ? '그린 지도: ' + (reading && !hud.settings.arrows ? '' : '내리막 화살표, ') +
+          '퍼팅 직선' + (orient ? ', 컵을 위로' : '')
+        : koName(clubs[club].name) + ' 방향, 바람이 없을 때 최대 ' + Math.round(yards) + '야드',
     )
   }
 }
@@ -507,38 +513,38 @@ function refresh(reset = true) {
     resetSwing()
   }
   readout()
-  $('courseLabel').textContent = isCoastal(h) ? 'TIDELINE LINKS  /  MAINE' : course.name.toUpperCase()
-  $('holeLabel').textContent = h.name
+  $('courseLabel').textContent = isCoastal(h) ? "타이드라인 링크스  /  메인주" : koName(course.name)
+  $('holeLabel').textContent = koName(h.name)
   const number = holeNumber(course, round.hole)
   let section = String(course.holes.length).padStart(2, '0')
-  if (course.holes.length === 1 && Number.isInteger(course.practice)) section = 'PRACTICE'
-  else if (course.holes.length === 9 && number > 9) section = 'BACK 9'
+  if (course.holes.length === 1 && Number.isInteger(course.practice)) section = "연습"
+  else if (course.holes.length === 9 && number > 9) section = "후반 9홀"
   $('holeStats').textContent =
-    'HOLE ' + String(number).padStart(2, '0') + ' / ' + section + '  ·  PAR ' + h.par
+    "홀 " + String(number).padStart(2, '0') + ' / ' + section + "  ·  파 " + h.par
   $('ownership').classList.toggle('solo', !socket && !ranked)
   $('ownership').textContent = flight
-    ? 'BALL IN PLAY'
+    ? "공이 움직이는 중"
     : socket
-      ? (seat === round.active ? 'YOUR TURN · ' : 'WATCHING · ') + 'P' + (round.active + 1)
+      ? (seat === round.active ? "내 차례 · " : "관전 중 · ") + 'P' + (round.active + 1)
       : ranked?.id === 'daily'
-        ? 'DAILY HOLE'
+        ? "오늘의 홀"
         : ranked
-          ? 'RANKED ROUND'
-          : 'SOLO ROUND'
+          ? "랭킹 라운드"
+          : "혼자 라운드"
   $('shotStats').textContent = flight
-    ? 'Following shot'
-    : 'Stroke ' +
+    ? "샷 추적 중"
+    : "타수 " +
       (p.strokes + 1) +
       ' · ' +
       (d < 10 ? d.toFixed(1) : Math.round(d)) +
-      ' yd · ' +
-      lie(h, p.ball)
+      "야드 · " +
+      koName(lie(h, p.ball))
   const yardsUp = club === 5 ? Math.round(rise * 36) : Math.round(rise)
   $('elevation').textContent =
     flight || !yardsUp
       ? ''
-      : Math.abs(yardsUp) + (club === 5 ? ' in ' : ' yd ') + (yardsUp > 0 ? 'uphill' : 'downhill')
-  $('lastShot').textContent = flight ? '' : round.last
+      : Math.abs(yardsUp) + (club === 5 ? "인치 " : "야드 ") + (yardsUp > 0 ? "오르막" : "내리막")
+  $('lastShot').textContent = flight ? '' : koShot(round.last)
   if (!ownTurn() && swingState) resetSwing()
   updateControls()
 }
@@ -548,7 +554,7 @@ function showCard() {
   const done = round.stage === 'finished' || practice
   const { wrap, art } = scorecard(course, round)
   if (boardsEnabled && (!done || practice || daily)) holeStandings(wrap, course, round, ranked)
-  if (!done && socket && seat === 1) wrap.append(para('Player 1 advances the round.'))
+  if (!done && socket && seat === 1) wrap.append(para("1번 플레이어가 다음 홀을 시작합니다."))
   if (done && daily) {
     const info = para(ranked.result.name + '  ·  Daily rank #' + ranked.result.rank + '  ·  ' + ranked.date)
     info.className = 'posted'
@@ -559,17 +565,17 @@ function showCard() {
   }
   if (done && round.target) {
     const total = round.players[0].scores.reduce((a, b) => a + b, 0)
-    const message = total < round.target ? 'Challenge won' : total === round.target ? 'Tied' : 'Try again'
-    wrap.append(para(message + '  ·  Your score ' + total + '  /  Target ' + round.target))
+    const message = total < round.target ? "기록 갱신!" : total === round.target ? "동점" : "다시 도전하세요"
+    wrap.append(para(message + "  ·  내 기록 " + total + "  /  목표 " + round.target))
   }
   if (done && round.players.length === 1) addSharing(wrap, course, round, daily ? ranked.date : null)
   const actions = done
-    ? [['Clubhouse', () => leave()]]
+    ? [["클럽하우스", () => leave()]]
     : socket && seat === 1
       ? []
       : [
           [
-            round.hole === course.holes.length - 1 ? 'Finish round' : 'Next hole',
+            round.hole === course.holes.length - 1 ? "라운드 마치기" : "다음 홀",
             () => {
               if (socket) {
                 send({ type: 'next' })
@@ -595,7 +601,7 @@ function showCard() {
   if (done && ranked) {
     const id = ranked.id
     actions.unshift([
-      'Leaderboard',
+      "순위표",
       () => {
         leave()
         openBoard(id)
@@ -604,7 +610,7 @@ function showCard() {
   }
   if (practice) {
     actions.unshift([
-      'Play again',
+      "다시 플레이",
       () => {
         closeDialog()
         startSolo(null)
@@ -613,7 +619,7 @@ function showCard() {
     const nine = course.practice > 9 ? 'back' : 'tideline'
     if (course.holes[0].layout && rankedCourses.has(nine))
       actions.splice(1, 0, [
-        'Play nine',
+        "9홀 플레이",
         () => {
           closeDialog()
           menu.load(nine)
@@ -623,7 +629,7 @@ function showCard() {
   }
   if (done && daily)
     actions.splice(1, 0, [
-      'Practice',
+      "연습",
       () => {
         const challenge = dailyHole(Date.parse(ranked.date))
         leave()
@@ -632,15 +638,15 @@ function showCard() {
     ])
   if (!done)
     actions.push([
-      isSoloRound() ? 'Save & leave' : 'Leave round',
+      isSoloRound() ? "저장 후 나가기" : "라운드 나가기",
       isSoloRound() ? () => leave() : confirmExit,
     ])
   dialog(
     'card' + round.turn + done,
     daily
-      ? 'DAILY HOLE  /  ' + ranked.date
-      : course.name + (course.practice ? '  /  Practice' : '  /  Scorecard'),
-    done && !daily && !practice ? 'Round complete' : hole().name,
+      ? "오늘의 홀  /  " + ranked.date
+      : koName(course.name) + (course.practice ? "  /  연습" : "  /  스코어카드"),
+    done && !daily && !practice ? "라운드 완료" : koName(hole().name),
     wrap,
     actions,
   )
@@ -653,10 +659,10 @@ function sync() {
   if (socket && phase === 'offline') {
     dialog(
       'offline',
-      privateMatch ? 'PRIVATE MATCH' : 'LAN ROUND',
-      'Connection paused',
-      para('Waiting for the other player to reconnect.'),
-      [['Leave round', () => leave()]],
+      privateMatch ? "비공개 경기" : "LAN 라운드",
+      "연결이 끊겼습니다",
+      para("상대가 다시 연결하기를 기다리는 중입니다."),
+      [["라운드 나가기", () => leave()]],
     )
     return
   }
@@ -716,7 +722,7 @@ function animate(now) {
     if (now >= swingState.contact) strike(swingState.input, now, swingState.commitment)
   } else if (swingState) {
     const timing = swingTiming(swingState, now)
-    if (timing.expired) resetSwing('Timing window missed. Start again.')
+    if (timing.expired) resetSwing("타이밍을 놓쳤습니다. 다시 시작하세요.")
     else if (!ownTurn() || modal.open) resetSwing()
     else updateSwing(timing.position, timing.pull ?? swingState.pull)
   }
@@ -858,15 +864,15 @@ function send(data) {
 $('help').onclick = () =>
   dialog(
     'help',
-    'SHOT CONTROLS',
-    'How to play',
+    "샷 조작법",
+    "플레이 방법",
     para(
-      lab ? 'Pick a start and switch HUD options on or off. Low view looks straight down the green from behind the ball. Grade is positive uphill. Arrows point downhill. The white line goes to the cup and gold shows your aim. Use left and right to aim, then tap three times to start, choose pace and strike. The ball returns to the same spot after each putt. Reset clears your aim and tally.' :
-      'Press F for full screen and H to hide or restore the controls. V toggles the flyover. ↑ ↓ change clubs and ← → aim. Select Stop to check the next shot or Spin to draw it back on short grass. Tap again to clear. The elevation readout compares the ball and pin. The gold line shows full club range from this lie in still air. Allow for wind, elevation and rollout. Arrows on the putting map point downhill. Toggle Cup up in HUD options to keep the hole above the ball as you aim. Aim high on the slope and watch your pace. Use Space or tap the swing button three times to start the backswing, set power, and strike at the green line. Early strikes pull left and late strikes push right. The gold tick marks suggested power. On putts, halfway back is the suggested pace unless the putter is at its limit. Read the break yourself.',
+      lab ? "출발 지점을 고르고 화면에 표시할 항목을 설정하세요. 낮은 시점에서는 공 뒤에서 그린을 볼 수 있습니다. 경사는 오르막이 양수이고, 화살표는 내리막을 가리킵니다. 흰 선은 홀컵, 금색 선은 조준 방향입니다. 좌우로 조준하고 버튼을 세 번 눌러 스윙 시작, 힘 결정, 타격을 차례로 하세요. 퍼팅이 끝날 때마다 공이 제자리로 돌아옵니다. 초기화 버튼을 누르면 조준과 성공 횟수가 초기화됩니다." :
+      "F는 전체 화면, H는 조작 UI 숨기기, V는 홀 둘러보기입니다. ↑↓로 클럽을 바꾸고 ←→로 조준하세요. 짧은 잔디에서는 ‘정지’로 공을 빨리 멈추게 하거나 ‘백스핀’으로 공을 뒤로 끌어올 수 있습니다. 한 번 더 누르면 해제됩니다. 고도 차이는 공과 핀을 기준으로 표시됩니다. 지도 위 금색 선은 바람이 없을 때 현재 위치에서 클럽이 낼 수 있는 최대 거리입니다. 바람, 고도 차이와 공이 굴러갈 거리를 고려하세요. 퍼팅 지도에서 화살표는 내리막을 가리킵니다. 화면 표시 설정의 ‘컵을 위로’를 켜면 홀컵이 공 위쪽에 놓입니다. 비탈의 높은 쪽을 조준하고 힘을 조절하세요. 스페이스 또는 스윙 버튼을 세 번 눌러 백스윙 시작, 힘 결정, 타격을 차례로 합니다. 금색 눈금은 권장 파워, 초록색 선은 타격 타이밍입니다. 일찍 치면 왼쪽, 늦게 치면 오른쪽으로 빗나갑니다. 퍼팅은 퍼터의 한계 거리를 제외하면 게이지 중간에서 힘을 정하는 것이 기본입니다.",
     ),
     [
       [
-        'Back to round',
+        "라운드로 돌아가기",
         () => {
           closeDialog()
           if (!lab) sync()
@@ -884,7 +890,7 @@ function swing() {
     return
   }
   const timing = swingTiming(swingState, now)
-  if (timing.expired) return resetSwing('Timing window missed. Start again.')
+  if (timing.expired) return resetSwing("타이밍을 놓쳤습니다. 다시 시작하세요.")
   if (swingState.phase === 'power') {
     const { meter } = swingState
     const pull = Math.max(0.01, timing.pull)
@@ -962,7 +968,7 @@ async function submitDaily(game, turn, input) {
     refresh(false)
   } catch (error) {
     if (ranked !== game) return
-    dialog('dailyError', 'DAILY HOLE', 'Swing not confirmed', para(error.message), [
+    dialog('dailyError', "오늘의 홀", 'Swing not confirmed', para(error.message), [
       [
         'Retry',
         () => {
@@ -970,7 +976,7 @@ async function submitDaily(game, turn, input) {
           submitDaily(game, turn, input)
         },
       ],
-      ['Clubhouse', () => leave()],
+      ["클럽하우스", () => leave()],
     ])
   }
 }
@@ -1036,12 +1042,12 @@ function exitText() {
       warnSuffix
     )
   }
-  if (course.practice) return 'Practice holes aren’t saved. You can restart this hole from Practice at any time.'
+  if (course.practice) return "연습 기록은 저장되지 않습니다. 연습 메뉴에서 언제든 이 홀을 다시 시작할 수 있어요."
   if (isSoloRound() && !round.turn && savedSolo())
-    return 'Your previous solo save is still available in the clubhouse.'
+    return "이전에 저장한 라운드는 클럽하우스에서 계속 플레이할 수 있습니다."
   if (isSoloRound() && saveSolo(course, round))
-    return 'Your round is saved on this device. Choose Resume in the clubhouse to pick up here.'
-  return 'This browser couldn’t save the round. Leaving will lose your progress.'
+    return "이 기기에 라운드를 저장했습니다. 클럽하우스에서 ‘이어하기’를 선택하세요."
+  return "이 브라우저에서는 라운드를 저장할 수 없습니다. 나가면 지금까지의 진행 상황을 잃게 됩니다."
 }
 $('resume').onclick = () => {
   const saved = savedSolo()
@@ -1114,16 +1120,16 @@ $('flyover').onclick = () => {
 function confirmExit() {
   if (lab) return leave()
   const number = String(holeNumber(course, round.hole)).padStart(2, '0')
-  const label = ranked?.id === 'daily' ? 'Daily Hole' : 'Hole ' + number
-  dialog('exit', label + '  /  ' + hole().name, 'Return to clubhouse?', para(exitText()), [
+  const label = ranked?.id === 'daily' ? "오늘의 홀" : "홀 " + number
+  dialog('exit', label + '  /  ' + koName(hole().name), "클럽하우스로 돌아갈까요?", para(exitText()), [
     [
-      'Keep playing',
+      "계속 플레이",
       () => {
         closeDialog()
         sync()
       },
     ],
-    [socket ? 'Leave round' : 'Clubhouse', () => leave()],
+    [socket ? "라운드 나가기" : "클럽하우스", () => leave()],
   ])
   $('modalActions').firstElementChild.classList.add('primary')
 }
@@ -1210,8 +1216,8 @@ function connect(token = storedToken(), privateJoin = null) {
   lock = false
   invite = ''
   loadedHole = -1
-  dialog('connect', privateMatch ? 'PRIVATE MATCH' : 'LAN ROUND', 'Connecting…', para('Joining the round.'), [
-    ['Cancel', () => leave()],
+  dialog('connect', privateMatch ? "비공개 경기" : "LAN 라운드", "연결하는 중…", para("라운드에 참가하는 중입니다."), [
+    ["취소", () => leave()],
   ])
   const ws = new WebSocket(
     (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + '/socket',
@@ -1272,7 +1278,7 @@ function connect(token = storedToken(), privateJoin = null) {
       field.setAttribute('aria-label', 'LAN invite address')
       field.onclick = () => field.select()
       wrap.append(field)
-      dialog('waiting', 'LAN ROUND', 'Waiting on the tee', wrap, [['Leave round', () => leave()]])
+      dialog('waiting', "LAN 라운드", 'Waiting on the tee', wrap, [["라운드 나가기", () => leave()]])
       return
     }
     if (!playingSurface()) return
@@ -1299,12 +1305,12 @@ function connect(token = storedToken(), privateJoin = null) {
     const saved = storedToken()
     dialog(
       'lost',
-      'LAN ROUND',
+      "LAN 라운드",
       'Host disconnected',
       para('Check the AstraLinks host and your network connection.'),
       [
         ['Reconnect', () => connect(saved)],
-        ['Clubhouse', () => leave()],
+        ["클럽하우스", () => leave()],
       ],
     )
   }
@@ -1338,7 +1344,7 @@ if (!(lanEnabled && online.restore())) {
       const archived = dailyHole(Date.parse(date))
       menu.load('tideline', archived.hole.layout)
       sharedWinds = [archived.wind]
-      $('selectionMode').textContent = 'Daily practice  /  ' + date
+      $('selectionMode').textContent = "오늘의 홀 연습  /" + date
     } else openBoard('daily')
   }
 }

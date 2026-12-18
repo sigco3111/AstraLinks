@@ -1,3 +1,5 @@
+import { koName } from './ko.js'
+import { assetUrl } from './asset-url.js'
 import './clubhouse.css'
 import {
   tideline,
@@ -18,34 +20,34 @@ function stats({ holes }) {
   const par = holes.reduce((a, h) => a + h.par, 0)
   const total = holes.reduce((a, h) => a + yards(h), 0)
   return [
-    holes.length + (holes.length === 1 ? ' hole' : ' holes'),
-    'Par ' + par,
-    total.toLocaleString('en-US') + ' yd',
+    holes.length + '홀',
+    "파 " + par,
+    total.toLocaleString('en-US') + "야드",
   ].join('   •   ')
 }
 const tips = {
-  stormbreak: 'Fly the granite slot or let the sunny left shoulder feed your ball to the pin.',
-  narrows: 'Carry the bay to the outer shelf or take the inland ridge and face a long iron.',
-  quarry: 'Thread a rising drive between the stone cuts where the road turns inland.',
-  bog: 'Run your second down a dry causeway between flooded cranberry beds.',
-  kettle: 'Drop an iron into a hollow where the wind dies below the spruce tops.',
-  hayfield: 'Clear the stone wall and catch a hidden downslope toward the harbor.',
-  breakwater: 'Drive out of the trees into Atlantic wind as the harbor opens below.',
-  keeper: 'Shape a drive past the keeper’s cottage toward the landward face of the striped light.',
-  home: 'From the high saddle, carry the tidal gut in two to a green beneath the clubhouse porch.',
-  landing: 'Cut across the inlet for a short wedge, or favor the broad approach above the docks.',
-  ebb: 'Follow the bend in the marsh or take on the tidal channels in two.',
-  cathedral: 'Aim inland of the beach to hold the sloping fairway below the cliffs.',
-  whale: 'Catch the downhill run with a driver or lay up for a wedge along the spine.',
-  bellows: 'Carry the chasm to the broad left side, or challenge the flag beside the breakers.',
-  blowdown: 'Clear the bend through the spruce to open the approach into the clearing.',
-  staircase: 'Ride the first downslope, then choose the terraces or the carry across the ravine.',
-  glass: 'Land on the near shelf or run the ball through the dip toward the flag.',
-  lastlight: 'Hug the bay for a shorter second shot toward the clubhouse.',
+  stormbreak: "화강암 틈 위로 공을 띄우거나, 햇살이 드는 왼쪽 경사면에 떨어뜨려 핀 쪽으로 굴리세요.",
+  narrows: "만을 넘겨 바깥쪽 단에 올리거나, 내륙 능선을 돌아 롱 아이언으로 공략하세요.",
+  quarry: "도로가 내륙으로 꺾이는 곳에서 바위 틈 사이로 높이 드라이브하세요.",
+  bog: "두 번째 샷은 물이 찬 크랜베리 밭 사이의 마른 둑길로 굴리세요.",
+  kettle: "가문비나무 아래 바람이 잦아드는 오목한 지형에 아이언 샷을 떨어뜨리세요.",
+  hayfield: "돌담을 넘겨 항구로 이어지는 숨은 내리막을 타세요.",
+  breakwater: "항구가 내려다보이는 곳에서 나무 사이로 드라이브하며 대서양 바람을 계산하세요.",
+  keeper: "등대지기 오두막을 피해 줄무늬 등대의 육지 쪽으로 휘는 샷을 치세요.",
+  home: "높은 안부에서 출발해 두 번째 샷으로 물길을 넘겨 클럽하우스 앞 그린을 노리세요.",
+  landing: "작은 만을 가로질러 짧은 웨지 샷을 남기거나, 선착장 위쪽 넓은 길로 돌아가세요.",
+  ebb: "습지의 굴곡을 따라가거나 두 번째 샷으로 물길을 건너세요.",
+  cathedral: "해변 안쪽을 겨냥해 절벽 아래 기울어진 페어웨이에 공을 남기세요.",
+  whale: "드라이버로 내리막을 타거나, 능선을 따라 웨지를 쓰기 좋은 거리에 끊어 치세요.",
+  bellows: "협곡 너머 넓은 왼쪽에 안전하게 떨어뜨리거나 파도 옆 핀을 직접 노리세요.",
+  blowdown: "가문비나무 사이 굽은 구간을 넘겨 공터로 향하는 길을 여세요.",
+  staircase: "첫 내리막을 탄 뒤 계단식 지형으로 돌거나 골짜기를 바로 넘기세요.",
+  glass: "가까운 단에 공을 떨어뜨리거나 웅덩이처럼 낮은 지형을 지나 핀 쪽으로 굴리세요.",
+  lastlight: "만을 따라 바짝 붙이면 클럽하우스 쪽으로 향하는 두 번째 샷이 짧아집니다.",
 }
 function routeCard(course) {
   const card = $('routeCard')
-  $('routeTitle').textContent = course.name
+  $('routeTitle').textContent = koName(course.name)
   const body = card.querySelector('tbody')
   const foot = card.querySelector('tfoot')
   body.replaceChildren()
@@ -61,18 +63,18 @@ function routeCard(course) {
   let par = 0,
     total = 0
   for (const [i, h] of course.holes.entries()) {
-    row(body, number(holeNumber(course, i)) + '\u00a0 ' + h.name, h.par, yards(h), tips[h.layout])
+    row(body, number(holeNumber(course, i)) + '\u00a0 ' + koName(h.name), h.par, yards(h), tips[h.layout])
     par += h.par
     total += yards(h)
   }
   const count = course.holes.length
-  const label = course === tideline ? 'Headland loop' : course === tidelineBack ? 'Wild Atlantic' : 'Total'
+  const label = course === tideline ? "헤드랜드 구간" : course === tidelineBack ? "대서양 구간" : "합계"
   row(
     foot,
     label,
     par,
     total.toLocaleString('en-US'),
-    count + (count === 1 ? ' hole' : ' holes') + ' open for play',
+    count + '홀' + " 플레이 가능",
   )
   card.showModal()
   card.scrollTop = 0
@@ -81,13 +83,13 @@ function routeCard(course) {
 // for rankings, saved rounds, challenges and direct links.
 const links = {
   name: tideline.name,
-  art: '/art/stormbreak-cove.webp',
-  routes: [{ id: 'tideline', label: 'Front 9', course: tideline, preview: holeArt }],
+  art: assetUrl('art/stormbreak-cove.webp'),
+  routes: [{ id: 'tideline', label: "전반 9홀", course: tideline, preview: holeArt }],
 }
 if (tidelineBack.holes.length)
   links.routes.push({
     id: 'back',
-    label: 'Back 9',
+    label: "후반 9홀",
     course: tidelineBack,
     practiceOnly: !rankedCourses.has('back'),
     art: holeArt(tidelineBack.holes.find((h) => h.layout === 'bellows') ?? tidelineBack.holes[0]),
@@ -96,7 +98,7 @@ if (tidelineBack.holes.length)
 if (rankedCourses.has('full'))
   links.routes.push({
     id: 'full',
-    label: 'All 18',
+    label: "전체 18홀",
     course: tidelineFull,
     art: holeArt(tidelineFull.holes.at(-1)),
     preview: holeArt,
@@ -104,14 +106,14 @@ if (rankedCourses.has('full'))
   })
 function courseCard(source) {
   const { id, course } = source
-  const card = { name: course.name, art: '/art/tideline-links.webp', routes: [source] }
+  const card = { name: course.name, art: assetUrl('art/tideline-links.webp'), routes: [source] }
   if (course.holes.length === 18) {
     // Both nine-hole views keep a reference to the whole course for editing.
     const nine = (start) => ({ ...course, firstHole: start + 1, holes: course.holes.slice(start, start + 9) })
     card.routes = [
-      { id: id + '/front', label: 'Front 9', course: nine(0), source },
-      { id: id + '/back', label: 'Back 9', course: nine(9), source },
-      { id, label: 'All 18', course, combined: true },
+      { id: id + '/front', label: "전반 9홀", course: nine(0), source },
+      { id: id + '/back', label: "후반 9홀", course: nine(9), source },
+      { id, label: "전체 18홀", course, combined: true },
     ]
   }
   return card
@@ -121,9 +123,9 @@ const catalog = [links, courseCard({ id: 'stock', course: coastalNine })]
 export function clubhouse(library, onSelect, onRanked) {
   const chooser = $('chooser')
   const mode = $('courseMode')
-  const ranked = new Option('Play ranked', 'playRanked')
+  const ranked = new Option("랭킹 플레이", 'playRanked')
   if (!$('rankings').hidden) mode.add(ranked)
-  if ($('lan')) mode.add(new Option('Play a friend', 'lan'))
+  if ($('lan')) mode.add(new Option("친구와 플레이", 'lan'))
   const actions = Array.from(document.querySelectorAll('.arcade-list button'))
   let entries,
     selected,
@@ -140,13 +142,13 @@ export function clubhouse(library, onSelect, onRanked) {
       h = course.holes[holeIndex]
     const practiceNumber = h && holeNumber(course, holeIndex)
     $('selectionMode').textContent = h
-      ? 'Practice   /   Hole ' + number(practiceNumber)
+      ? "연습   /   홀 " + number(practiceNumber)
       : label
-        ? 'Selected course   /   ' + label
-        : 'Selected course'
-    $('selectionName').textContent = h ? h.name : entry.name
+        ? "선택한 코스   /   " + label
+        : "선택한 코스"
+    $('selectionName').textContent = h ? koName(h.name) : koName(entry.name)
     $('details').textContent = h
-      ? 'Par ' + h.par + '   •   ' + yards(h) + ' yd   •   ' + course.name
+      ? "파 " + h.par + '   •   ' + yards(h) + "야드   •   " + koName(course.name)
       : stats(course)
     $('vista').style.backgroundImage = 'url("' + (h && preview ? preview(h) : (art ?? entry.art)) + '")'
     $('routing').hidden = !preview
@@ -154,9 +156,9 @@ export function clubhouse(library, onSelect, onRanked) {
     if (actions[active].hidden) highlight(0)
     $('soloLabel').textContent = h
       ? h.layout === 'stormbreak'
-        ? 'Play Stormbreak'
-        : 'Practice solo'
-      : 'Quick play'
+        ? "스톰브레이크 플레이"
+        : "혼자 연습"
+      : "빠른 플레이"
     onSelect(h ? { name: course.name, practice: practiceNumber, holes: [h] } : course)
   }
   function load(id, layout) {
@@ -181,7 +183,7 @@ export function clubhouse(library, onSelect, onRanked) {
     group.replaceChildren(
       ...routes.map((route) => {
         const button = document.createElement('button')
-        button.textContent = route.label ?? 'Play course ▸'
+        button.textContent = route.label ?? "코스 플레이 ▸"
         button.value = route.id
         if (practice) button.setAttribute('aria-pressed', String(route === active))
         else if (route === active) button.setAttribute('aria-current', 'true')
@@ -197,20 +199,20 @@ export function clubhouse(library, onSelect, onRanked) {
     ranked.disabled = !playable.every((route) => rankedCourses.has(route.id))
     if (ranked.disabled && mode.value === ranked.value) mode.value = 'solo'
     $('poster').style.backgroundImage = 'url("' + art + '")'
-    $('coursePosition').textContent = 'Course  ' + number(index + 1) + ' / ' + number(entries.length)
-    $('courseTitle').textContent = name
+    $('coursePosition').textContent = "코스  " + number(index + 1) + ' / ' + number(entries.length)
+    $('courseTitle').textContent = koName(name)
     $('courseStats').textContent = stats((playable.find((route) => route.combined) ?? active).course)
     routeButtons($('courseRoutes'), playable, active, choose)
     $('courseDots').replaceChildren(
       ...entries.map(({ name, art }, i) => {
         const btn = document.createElement('button')
-        btn.setAttribute('aria-label', name)
+        btn.setAttribute('aria-label', koName(name))
         btn.setAttribute('aria-current', String(i === index))
         const thumb = document.createElement('img'),
           label = document.createElement('span')
         thumb.src = art
         thumb.alt = ''
-        label.textContent = name
+        label.textContent = koName(name)
         btn.append(thumb, label)
         btn.onclick = () => {
           const delta = i - index
@@ -236,7 +238,7 @@ export function clubhouse(library, onSelect, onRanked) {
   function showHoles() {
     const { name, routes } = entries[index]
     const nines = routes.filter((route) => !route.combined)
-    $('practiceName').textContent = name
+    $('practiceName').textContent = koName(name)
     const group = $('practiceRoutes')
     group.hidden = nines.length < 2
     const active = preferred(nines)
@@ -263,8 +265,8 @@ export function clubhouse(library, onSelect, onRanked) {
           name = document.createElement('strong'),
           line = document.createElement('small')
         badge.textContent = number(holeNumber(course, i))
-        name.textContent = h.name
-        line.textContent = 'Par ' + h.par + '  •  ' + yards(h) + ' yd'
+        name.textContent = koName(h.name)
+        line.textContent = "파 " + h.par + '  •  ' + yards(h) + "야드"
         b.append(badge, name, line)
         b.setAttribute('aria-pressed', String(route === selected && holeIndex === i))
         b.onclick = () => choose(route, i)
@@ -283,7 +285,7 @@ export function clubhouse(library, onSelect, onRanked) {
     $('openLab').hidden = !practice
     mode.hidden = practice || mode.options.length === 1
     index = selectedIndex()
-    $('chooseTitle').textContent = practice ? 'Practice' : 'Courses'
+    $('chooseTitle').textContent = practice ? "연습" : "코스 선택"
     $('carousel').hidden = practice
     $('practiceRoutes').hidden = true
     $('practiceCourse').hidden = $('choices').hidden = !practice

@@ -1,21 +1,22 @@
+import { koName } from './ko.js'
 import { bearing, distance } from './course.js'
 import { newRound } from './round.js'
 import { greenRead, offsetInches, practiceGreen, starts } from './green-read.js'
 
 const $ = id => document.getElementById(id)
 const labels = {
-  cupUp: 'Cup up',
-  feet: 'Distance in feet',
-  rise: 'Elevation change',
-  grade: 'Overall grade',
-  breaks: 'Three-part break',
-  offset: 'Aim offset',
-  fine: 'Half-degree aim',
-  arrows: 'Downhill arrows',
-  motion: 'Moving arrows',
-  contrast: 'Slope contrast',
-  contours: 'Contour lines',
-  line: 'Straight cup line',
+  cupUp: "컵을 위로",
+  feet: "거리를 피트로 표시",
+  rise: "고도 차이",
+  grade: "전체 경사",
+  breaks: "구간별 경사",
+  offset: "조준 오차",
+  fine: "0.5°씩 조준",
+  arrows: "내리막 화살표",
+  motion: "화살표 애니메이션",
+  contrast: "경사 강조",
+  contours: "등고선",
+  line: "홀컵까지 직선 표시",
 }
 const storageKey = 'astralinks.puttingHud.v1'
 const signed = (n, precision = 0) => {
@@ -49,30 +50,30 @@ export function puttingHud(redraw) {
   const { settings } = prefs
   let inLab = false
   game.insertAdjacentHTML('beforeend', `
-    <aside id="labPanel" aria-label="Putting controls" hidden>
+    <aside id="labPanel" aria-label="퍼팅 조작" hidden>
       <div id="labStarts" hidden>
-        <small>Putting lab <b id="spotCount"></b></small>
-        <h2>Cranberry Bog</h2>
+        <small>퍼팅 연습장 <b id="spotCount"></b></small>
+        <h2>크랜베리 습지</h2>
         <div class="spot-row">
-          <select id="spot" aria-label="Starting putt"></select>
-          <button id="labReset" title="Reset aim and tally" aria-label="Reset aim and tally">↺</button>
+          <select id="spot" aria-label="퍼팅 시작 위치"></select>
+          <button id="labReset" title="조준과 성공 횟수 초기화" aria-label="조준과 성공 횟수 초기화">↺</button>
         </div>
       </div>
       <div class="lab-actions">
-        <button id="labSettings" aria-controls="labOptions" aria-expanded="false">HUD options</button>
-        <button id="lowView" aria-pressed="false" title="Look from directly behind the ball">Low view</button>
+        <button id="labSettings" aria-controls="labOptions" aria-expanded="false">화면 표시 설정</button>
+        <button id="lowView" aria-pressed="false" title="공 바로 뒤에서 그린을 봅니다">낮은 시점</button>
       </div>
       <div id="labOptions" hidden>
-        <div class="lab-presets"><small>Show</small><button id="labAll">All on</button><button id="labNone">All off</button></div>
+        <div class="lab-presets"><small>표시 항목</small><button id="labAll">모두 켜기</button><button id="labNone">모두 끄기</button></div>
         <div id="labSwitches"></div>
-        <p>Arrows point downhill. Each contour marks 2 in of elevation.</p>
+        <p>화살표는 내리막을 가리킵니다. 등고선 간격은 2인치입니다.</p>
       </div>
     </aside>
     <div id="labFeedback" role="status" hidden></div>`)
   game.querySelector('.shot-info').insertAdjacentHTML('beforeend', `<div id="greenRead" hidden>
     <div id="labMetrics"></div>
-    <div id="labBreak" aria-label="Downhill side slope"></div>
-    <div id="labOffset" title="Where the straight aim line crosses the cup’s distance"></div>
+    <div id="labBreak" aria-label="옆으로 흐르는 경사"></div>
+    <div id="labOffset" title="홀컵과 같은 거리에서 조준선이 얼마나 벗어났는지 표시합니다"></div>
   </div>`)
   function save() {
     try { storage.setItem(storageKey, JSON.stringify({ ...settings, index: prefs.index, low: prefs.low })) } catch {}
@@ -105,7 +106,7 @@ export function puttingHud(redraw) {
     if (event.detail && event.target.closest('button')) $('swing').focus({ preventScroll: true })
   })
   const spot = $('spot')
-  starts.forEach(({ name, feet }, i) => spot.add(new Option(name + ' · ' + feet + ' ft', i)))
+  starts.forEach(({ name, feet }, i) => spot.add(new Option(koName(name) + ' · ' + feet + "피트", i)))
   function expand(open) {
     $('labPanel').hidden = !inLab && !open
     $('labOptions').hidden = !open
@@ -156,16 +157,16 @@ export function puttingHud(redraw) {
     show(hole, ball, aim, height, stroke) {
       const { feet, inches, grade, breaks } = greenRead(ball, hole.pin, height)
       $('labMetrics').innerHTML =
-        metric(inLab ? 'Distance' : 'Stroke ' + stroke, settings.feet ? +feet.toFixed(1) + ' ft' : (feet / 3).toFixed(1) + ' yd') +
-        (settings.rise ? metric('Elevation', signed(inches) + ' in') : '') +
-        (settings.grade ? metric('Grade', signed(grade, 1) + '%') : '')
+        metric(inLab ? "거리" : "타수 " + stroke, settings.feet ? +feet.toFixed(1) + "피트" : (feet / 3).toFixed(1) + "야드") +
+        (settings.rise ? metric("고도 차이", signed(inches) + "인치") : '') +
+        (settings.grade ? metric("경사", signed(grade, 1) + '%') : '')
       $('labBreak').hidden = !settings.breaks
-      $('labBreak').innerHTML = breaks.map((n, i) => metric(['Start', 'Middle', 'Cup'][i],
+      $('labBreak').innerHTML = breaks.map((n, i) => metric(["시작", "중간", "홀컵"][i],
         (Math.abs(n) < 0.05 ? '' : n < 0 ? '← ' : '→ ') + Math.abs(n).toFixed(1) + '%')).join('')
       const offset = offsetInches(feet, aim - bearing(ball, hole.pin))
       $('labOffset').hidden = !settings.offset
-      $('labOffset').innerHTML = metric('Aim offset', offset === null ? 'Off line' :
-        Math.abs(offset) < 0.05 ? 'Center' : Math.abs(offset).toFixed(1) + ' in ' + (offset < 0 ? 'L' : 'R'))
+      $('labOffset').innerHTML = metric("조준 오차", offset === null ? "방향 벗어남" :
+        Math.abs(offset) < 0.05 ? "중앙" : Math.abs(offset).toFixed(1) + "인치 " + (offset < 0 ? "왼쪽" : "오른쪽"))
     },
     exit() {
       inLab = false
@@ -197,8 +198,8 @@ function puttingLab(prefs, save) {
         const success = previous.players[0].done
         if (success) made++
         const gap = distance(previous.players[0].ball, practiceGreen.pin) * 36
-        const result = success ? 'Sunk!' : (gap < 36 ? Math.round(gap) + ' in' : (gap / 12).toFixed(1) + ' ft') + ' away'
-        $('labFeedback').textContent = result + '   ·   ' + made + ' of ' + tries + ' made'
+        const result = success ? "성공!" : (gap < 36 ? Math.round(gap) + "인치" : (gap / 12).toFixed(1) + "피트") + " 남음"
+        $('labFeedback').textContent = result + '   ·   ' + made + "회 성공 / " + tries + "회 시도"
         $('labFeedback').hidden = false
       }
       return round

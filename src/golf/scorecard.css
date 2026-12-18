@@ -2,7 +2,7 @@
   --pine: #073737;
   --sun: #ffd36b;
   --gutter: clamp(10px, 3vw, 25px);
-  --type: 'Barlow Condensed', sans-serif;
+  --type: 'Barlow Condensed', 'Noto Sans KR Variable', sans-serif;
   background: var(--pine);
   width: min(630px, 96vw);
   max-width: 96vw;

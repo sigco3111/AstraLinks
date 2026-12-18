@@ -1,10 +1,11 @@
+import { koName } from './ko.js'
 // Keep the whole round, including its overlay, in the fullscreen element.
 export function roundDisplay(game, toggle) {
   const full = () => document.fullscreenElement === game || game.classList.contains('expanded')
   function sync() {
     const active = full()
     toggle.setAttribute('aria-pressed', String(active))
-    const label = active ? 'Exit full screen' : 'Full screen'
+    const label = active ? "전체 화면 종료" : "전체 화면"
     toggle.setAttribute('aria-label', label)
     toggle.title = label + ' (F)'
     document.documentElement.classList.toggle('round-expanded', game.classList.contains('expanded'))
@@ -30,12 +31,12 @@ export function roundDisplay(game, toggle) {
 }
 
 export function clubPicker(button, list, clubs, choose) {
-  const yardage = yards => (yards < 10 ? yards.toFixed(1) : Math.round(yards)) + ' yd'
+  const yardage = yards => (yards < 10 ? yards.toFixed(1) : Math.round(yards)) + "야드"
   const items = clubs.map(({ name, yards }, index) => {
     const option = document.createElement('button')
     const range = document.createElement('span')
-    range.textContent = yards + ' yd'
-    option.append(name, range)
+    range.textContent = yards + "야드"
+    option.append(koName(name), range)
     option.onclick = () => {
       close(true)
       choose(index)
@@ -76,7 +77,7 @@ export function clubPicker(button, list, clubs, choose) {
     select(index, ranges) {
       button.value = index
       button.dataset.kind = index < 2 ? 'wood' : index === 5 ? 'putter' : 'iron'
-      button.querySelector('#clubName').textContent = clubs[index].name
+      button.querySelector('#clubName').textContent = koName(clubs[index].name)
       button.querySelector('#clubRange').textContent = yardage(ranges[index])
       items.forEach((item, i) => {
         item.setAttribute('aria-pressed', String(index === i))

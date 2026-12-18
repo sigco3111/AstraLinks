@@ -1,3 +1,4 @@
+import { koName } from './ko.js'
 import { caption, localClips, exhibitions, replayFrame } from './highlights.js'
 import { rankedCourses } from './course.js'
 
@@ -11,10 +12,10 @@ export function broadcast(getScene, finish) {
     $('game').classList.add('broadcasting')
     $('broadcast').hidden = false
     $('pauseClip').hidden = $('endClip').hidden = !list
-    $('nextClip').textContent = list ? 'Next' : 'Skip replay'
-    $('pauseClip').textContent = 'Pause'
-    $('clipSource').textContent = list ? 'Top Shots  /  ' + name : 'Instant replay'
-    $('clipResult').textContent = shot.highlight.label
+    $('nextClip').textContent = list ? "다음" : "리플레이 건너뛰기"
+    $('pauseClip').textContent = "일시정지"
+    $('clipSource').textContent = list ? "명장면  /  " + (name === 'On this device' ? '이 기기' : name === 'Exhibition' ? '시범 샷' : name) : "즉시 리플레이"
+    $('clipResult').textContent = koName(shot.highlight.label)
     $('clipDetail').textContent = caption(course, index, shot)
     $('clipProgress').style.transform = 'scaleX(0)'
     start = paused = null
@@ -41,7 +42,7 @@ export function broadcast(getScene, finish) {
       if (start !== null) start += performance.now() - paused
       paused = null
     }
-    $('pauseClip').textContent = paused === null ? 'Pause' : 'Play'
+    $('pauseClip').textContent = paused === null ? "일시정지" : "재생"
   }
   return {
     get active() {

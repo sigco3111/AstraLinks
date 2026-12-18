@@ -1,3 +1,4 @@
+import { assetUrl } from './asset-url.js'
 import * as T from 'three'
 import { createGolfer } from './golfer.js'
 import { surfChart, oceanMaterial } from './cove-water.js'
@@ -110,7 +111,7 @@ export function createScene(canvas, readHud) {
   scene.fog=new T.FogExp2('#b7d0cc',.0013)
   let sky,disposed=false
   function loadLinksSky() {
-    new HDRLoader().load('/golf/links-sky.hdr', texture=>{
+    new HDRLoader().load(assetUrl('golf/links-sky.hdr'), texture=>{
       if (disposed) {texture.dispose();return}
       sky=texture; texture.mapping=T.EquirectangularReflectionMapping
       scene.background=texture; scene.backgroundIntensity=.69; scene.backgroundRotation.y=2.8
@@ -125,7 +126,7 @@ export function createScene(canvas, readHud) {
   Object.assign(sun.shadow.camera,{left:-128,right:128,bottom:-85,top:85,near:1,far:420})
   sun.shadow.bias=-.0002
   scene.add(sun.target)
-  const grass=new T.TextureLoader().load('/golf/grass.jpg')
+  const grass=new T.TextureLoader().load(assetUrl('golf/grass.jpg'))
   grass.wrapS=grass.wrapT=T.RepeatWrapping; grass.anisotropy=8
   const treeMaterials = []
   const shade=canvasTexture(64,64,ctx=>{

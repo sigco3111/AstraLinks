@@ -1,7 +1,7 @@
 #chooser #openLab {
   background: var(--honey);
   color: var(--night);
-  font: 700 16px 'Barlow Condensed', sans-serif;
+  font: 700 16px 'Barlow Condensed', 'Noto Sans KR Variable', sans-serif;
   padding: 7px 10px;
 }
 #game.putting-lab :is(.holehud, .shot-info > :not(#greenRead), .chevron),
@@ -38,7 +38,7 @@
   border-radius: 1px;
   height: 36px;
   color: var(--enamel);
-  font: 700 17px 'Barlow Condensed', sans-serif;
+  font: 700 17px 'Barlow Condensed', 'Noto Sans KR Variable', sans-serif;
 }
 #game #labReset { font-size: 24px; width: 34px; height: 36px; border: 1px solid var(--rule); }
 .lab-actions { margin-top: 8px; }
@@ -90,7 +90,7 @@
 #greenRead > div + div { border-left: 1px solid var(--rule); }
 #greenRead #labOffset { flex: .45; }
 #greenRead span { text-align: center; }
-#greenRead strong { font: 600 21px 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+#greenRead strong { font: 600 21px 'Barlow Condensed', 'Noto Sans KR Variable', sans-serif; font-variant-numeric: tabular-nums; }
 #labBreak strong { color: #b5ecce; }
 #labFeedback {
   left: 50%; top: 18px; transform: translateX(-50%);

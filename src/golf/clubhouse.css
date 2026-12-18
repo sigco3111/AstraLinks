@@ -33,7 +33,7 @@ body:has(#lobby:not([hidden])) .cab {
   --night: #062e33;
   --honey: #ffd365;
   --milk: #fff8db;
-  --title: 'Barlow Condensed', sans-serif;
+  --title: 'Barlow Condensed', 'Noto Sans KR Variable', sans-serif;
   min-height: max(610px, 100svh);
   background: #0a3343;
   isolation: isolate;
@@ -841,7 +841,7 @@ body:has(#lobby:not([hidden])) .cab {
   border-radius: 3px;
   color: #ffda76;
   padding: 8px 14px;
-  font: italic 800 19px/1 'Barlow Condensed', sans-serif;
+  font: italic 800 19px/1 'Barlow Condensed', 'Noto Sans KR Variable', sans-serif;
   letter-spacing: .04em;
   text-transform: uppercase;
   box-shadow: 0 3px 0 #00272b;
