@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#183a30" />
     <link rel="icon" href="/flag.svg" />
-    <meta name="description" content="Play AstraLinks in your browser. Take on Tideline Links and Coastal Nine, practice any hole or design your own course." />
-    <meta property="og:title" content="AstraLinks · Coastal Golf" />
-    <meta property="og:description" content="Can you birdie Stormbreak Cove? Play two coastal courses in your browser and challenge a friend to beat your score." />
+    <meta name="description" content="브라우저에서 즐기는 해안 골프. 타이드라인 링크스와 코스털 나인에서 라운드하거나 원하는 홀을 연습하세요." />
+    <meta property="og:title" content="아스트라링크스 · 해안 골프" />
+    <meta property="og:description" content="스톰브레이크 코브에서 버디에 도전해 보세요. 해안 코스 두 곳을 라운드하고 친구에게 기록에 도전할 링크를 보내세요." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/art/astralinks.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/art/astralinks.jpg" />
-    <meta name="twitter:image:alt" content="AstraLinks at Stormbreak Cove on the Maine coast" />
-    <title>AstraLinks · Coastal Golf</title>
+    <meta name="twitter:image:alt" content="미국 메인주 해안의 스톰브레이크 코브 골프 코스" />
+    <title>아스트라링크스 · 해안 골프</title>
     <link rel="stylesheet" href="/src/golf/golf.css" />
   </head>
   <body>
     <header>
-      <a href="/" class="arc"><b>✳</b> ASTRALINKS</a
-      ><span class="cab">COASTAL <i>/</i> GOLF</span>
+      <a href="./" class="arc"><b>✳</b> ASTRALINKS</a
+      ><span class="cab">해안 <i>/</i> 골프</span>
       <button id="daily" aria-haspopup="dialog" hidden>
         <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6 2h3v27H6zm4 0 19 6-19 7zM2 27h13v3H2z"/></svg>
-        <span>Daily Hole</span><strong id="dailyName"></strong>
+        <span>오늘의 홀</span><strong id="dailyName"></strong>
       </button>
     </header>
     <main>
-      <section id="lobby" aria-label="Golf clubhouse">
+      <section id="lobby" aria-label="골프 클럽하우스">
         <div id="vista" aria-hidden="true"></div>
         <svg class="seabirds" viewBox="0 0 200 90" aria-hidden="true">
           <defs><path id="gull" d="M0 0 Q18 -2 28 10 Q37 -2 55 -3 Q37 2 28 18 Q17 4 0 0"/></defs>
@@ -56,38 +56,38 @@
               <path fill="white" d="M178 0q0 22 22 23-22 0-22 23-1-23-22-23 21-1 22-23"/>
             </svg>
           </h1>
-          <nav class="arcade-list" aria-label="Golf main menu">
+          <nav class="arcade-list" aria-label="골프 메인 메뉴">
             <button id="solo">
               <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="8"/><path d="M9 20h14l-5 4-2 7-2-7z"/></svg>
-              <span id="soloLabel">Quick play</span>
+              <span id="soloLabel">빠른 플레이</span>
             </button>
             <button id="playRanked" aria-haspopup="dialog">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z"/></svg>
-              Play ranked
+              랭킹 플레이
             </button>
             <!-- local:lan --><button id="lan">
               <svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="6"/><circle cx="23" cy="12" r="5"/><path d="M1 27q0-9 10-9t10 9zm20-7q9-2 10 7h-8z"/></svg>
-              Play a friend
+              친구와 플레이
             </button><!-- endlocal -->
             <button id="courses" aria-haspopup="dialog">
               <svg viewBox="0 0 32 32"><path d="M9 2h3v21H9Zm4 1 16 5-16 5zM7 19v5h7v-6c17-3 23 11 3 11S-2 21 7 19"/></svg>
-              Courses
+              코스 선택
             </button>
             <button id="practice" aria-haspopup="dialog">
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/><path d="M16 0v8m0 16v8M0 16h8m16 0h8"/></svg>
-              Practice
+              연습
             </button>
             <button id="rankings" aria-haspopup="dialog">
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 4h16v7q0 10-8 10T8 11ZM8 7H3q0 9 6 9m15-9h5q0 9-6 9M16 21v6m-7 1h14"/></svg>
-              Leaderboard
+              순위표
             </button>
             <button id="topShots">
               <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v26l23-13Z"/></svg>
-              Top Shots
+              명장면
             </button>
             <!-- local:builder --><button id="builder">
               <svg viewBox="0 0 32 32"><path d="m2 30 2-9 15-15 7 7-15 15zm19-26 3-3q2-1 6 4t-2 6zM5 26l2 1 2-1-4-4Z" fill-rule="evenodd"/></svg>
-              Course builder
+              코스 편집기
             </button><!-- endlocal -->
           </nav>
           <p id="message" role="status"></p>
@@ -98,83 +98,83 @@
           <p id="details"></p>
           <button id="resume" hidden></button>
           <button id="resumeRanked" hidden></button>
-          <button id="routing"><svg viewBox="0 0 24 20"><path d="M1 1h22v18H1zM1 7h22M1 13h22M9 7v12m7-12v12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Scorecard</button>
+          <button id="routing"><svg viewBox="0 0 24 20"><path d="M1 1h22v18H1zM1 7h22M1 13h22M9 7v12m7-12v12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>스코어카드</button>
         </aside>
-        <div class="key-strip"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Select</span></div>
+        <div class="key-strip"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 선택</span></div>
         <dialog id="board" aria-labelledby="boardTitle">
           <div class="board-top">
-            <small id="boardDate">AstraLinks &nbsp; / &nbsp; All time</small>
-            <h2 id="boardTitle">Leaderboard</h2>
-            <button id="boardClose" aria-label="Close">×</button>
+            <small id="boardDate">AstraLinks &nbsp; / &nbsp; 전체 기간</small>
+            <h2 id="boardTitle">순위표</h2>
+            <button id="boardClose" aria-label="닫기">×</button>
           </div>
-          <div id="boardCourses" aria-label="Ranked courses"></div>
+          <div id="boardCourses" aria-label="랭킹 코스"></div>
           <section class="board-paper">
-            <select id="boardHole" aria-label="Course or hole standings" hidden></select>
+            <select id="boardHole" aria-label="코스 또는 홀 순위" hidden></select>
             <div id="boardInfo"></div>
             <div id="standings"></div>
           </section>
           <form id="rankEntry">
             <div id="claim">
-              <label for="handle">Pick a nickname</label>
-              <p id="nicknameInfo">Your nickname, hole and round scores, and Top Shots replays are public.</p>
-              <input id="handle" aria-describedby="nicknameInfo nicknameRules" placeholder="e.g. BirdieBee" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-              <p id="nicknameRules">3–16 letters, numbers or underscores</p>
+              <label for="handle">닉네임 만들기</label>
+              <p id="nicknameInfo">닉네임과 홀·라운드 기록, 명장면 리플레이가 공개됩니다.</p>
+              <input id="handle" aria-describedby="nicknameInfo nicknameRules" placeholder="예: BirdieBee" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+              <p id="nicknameRules">영문, 숫자, 밑줄 3~16자</p>
             </div>
             <div id="myRank" hidden></div>
             <div class="rank-actions">
-              <button id="rankStart">Play ranked</button>
-              <button id="rankDiscard" type="button" hidden>Start new round</button>
+              <button id="rankStart">랭킹 플레이</button>
+              <button id="rankDiscard" type="button" hidden>새 라운드 시작</button>
             </div>
           </form>
           <div id="playerTools" hidden>
-            <button id="backup" type="button">Get recovery code</button>
-            <button id="recover" type="button">Have a recovery code?</button>
-            <button id="dailyPractice" type="button">Practice today’s hole</button>
+            <button id="backup" type="button">복구 코드 받기</button>
+            <button id="recover" type="button">복구 코드가 있나요?</button>
+            <button id="dailyPractice" type="button">오늘의 홀 연습</button>
           </div>
           <form id="recovery" hidden>
-            <label for="recoveryCode" id="recoveryLabel">One-time recovery code</label>
+            <label for="recoveryCode" id="recoveryLabel">일회용 복구 코드</label>
             <input id="recoveryCode" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32">
-            <button id="useCode">Restore</button>
-            <button type="button" id="cancelCode">Close</button>
+            <button id="useCode">복구</button>
+            <button type="button" id="cancelCode">닫기</button>
           </form>
           <p id="boardStatus" role="status"></p>
         </dialog>
         <dialog id="chooser" aria-labelledby="chooseTitle">
           <div class="choose-heading">
             <h2 id="chooseTitle"></h2>
-            <button id="openLab" hidden>Putting lab</button>
-            <select id="courseMode" aria-label="Play mode">
-              <option value="solo">Quick play</option>
+            <button id="openLab" hidden>퍼팅 연습장</button>
+            <select id="courseMode" aria-label="플레이 방식">
+              <option value="solo">빠른 플레이</option>
             </select>
-            <button id="closeChoices" aria-label="Close menu">×</button>
+            <button id="closeChoices" aria-label="메뉴 닫기">×</button>
           </div>
           <div id="practiceCourse">
-            <button id="prevCourse" aria-label="Previous course">‹</button>
+            <button id="prevCourse" aria-label="이전 코스">‹</button>
             <strong id="practiceName"></strong>
-            <button id="nextCourse" aria-label="Next course">›</button>
+            <button id="nextCourse" aria-label="다음 코스">›</button>
           </div>
-          <div id="practiceRoutes" class="route-options" role="group" aria-label="Practice holes"></div>
-          <div id="carousel" aria-label="Course carousel">
-            <button id="previous" aria-label="Previous course">‹</button>
+          <div id="practiceRoutes" class="route-options" role="group" aria-label="연습할 홀"></div>
+          <div id="carousel" aria-label="코스 목록">
+            <button id="previous" aria-label="이전 코스">‹</button>
             <div id="poster" role="group" tabindex="-1" aria-labelledby="courseTitle" aria-describedby="courseStats">
               <span id="coursePosition"></span>
               <strong id="courseTitle" aria-live="polite"></strong>
               <span id="courseStats"></span>
-              <div id="courseRoutes" class="route-options" role="group" aria-label="Select round"></div>
+              <div id="courseRoutes" class="route-options" role="group" aria-label="라운드 선택"></div>
             </div>
-            <button id="next" aria-label="Next course">›</button>
+            <button id="next" aria-label="다음 코스">›</button>
             <div id="courseDots"></div>
           </div>
           <div id="choices"></div>
         </dialog>
       </section>
       <section id="game" hidden>
-        <canvas id="world" aria-label="Three-dimensional golf course"></canvas>
+        <canvas id="world" aria-label="3D 골프 코스"></canvas>
         <div id="broadcast" hidden>
           <div class="replay-actions">
-            <button id="pauseClip">Pause</button>
-            <button id="nextClip">Next</button>
-            <button id="endClip">Clubhouse</button>
+            <button id="pauseClip">일시정지</button>
+            <button id="nextClip">다음</button>
+            <button id="endClip">클럽하우스</button>
           </div>
           <div class="replay-title">
             <small id="clipSource"></small>
@@ -187,41 +187,41 @@
           <small id="courseLabel"></small>
           <h2 id="holeLabel"></h2>
           <span id="holeStats"></span>
-          <div class="wind" title="Wind direction relative to your aim">
-            <i id="windArrow" aria-hidden="true">↑</i> WIND <span id="wind"></span>
+          <div class="wind" title="조준 방향을 기준으로 한 바람 방향">
+            <i id="windArrow" aria-hidden="true">↑</i> 바람 <span id="wind"></span>
           </div>
-          <button id="flyover" type="button" aria-keyshortcuts="V" title="Toggle flyover (V)"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 3q6 0 10 6Q15 2 23 1q-8 3-12 12Q7 6 1 3Z" fill="currentColor"/></svg><span>Fly over hole</span><kbd>V</kbd></button>
+          <button id="flyover" type="button" aria-keyshortcuts="V" title="홀 둘러보기 켜기/끄기 (V)"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 3q6 0 10 6Q15 2 23 1q-8 3-12 12Q7 6 1 3Z" fill="currentColor"/></svg><span>홀 둘러보기</span><kbd>V</kbd></button>
         </div>
         <div class="gameTop">
-          <button id="fullscreen" title="Full screen (F)" aria-label="Full screen" aria-keyshortcuts="F" aria-pressed="false">
+          <button id="fullscreen" title="전체 화면 (F)" aria-label="전체 화면" aria-keyshortcuts="F" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
               <path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/>
             </svg>
           </button>
-          <button id="help" title="How to play" aria-label="How to play">?</button>
-          <button id="exitGame">Clubhouse</button>
+          <button id="help" title="플레이 방법" aria-label="플레이 방법">?</button>
+          <button id="exitGame">클럽하우스</button>
         </div>
         <div id="mapPanel">
-          <canvas id="radar" width="380" height="492" aria-label="Overhead hole map"></canvas>
-          <button id="puttingOptions" type="button" hidden aria-expanded="false" aria-controls="labPanel">HUD options</button>
+          <canvas id="radar" width="380" height="492" aria-label="홀 위에서 본 지도"></canvas>
+          <button id="puttingOptions" type="button" hidden aria-expanded="false" aria-controls="labPanel">화면 표시 설정</button>
         </div>
         <div class="controls">
           <div class="shot-info">
             <small id="ownership"></small><strong id="shotStats"></strong>
             <span id="elevation"></span><span id="lastShot" role="status"></span>
-            <div class="backspin" role="group" aria-label="Backspin for next shot">
-              <button id="stop" aria-pressed="false" title="Check the ball after its first hop">
-                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2q8 3 11 14m0 0h9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="15" r="3.4"/></svg>Stop
+            <div class="backspin" role="group" aria-label="다음 샷의 백스핀">
+              <button id="stop" aria-pressed="false" title="첫 바운스 뒤 공을 멈추게 합니다">
+                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 2q8 3 11 14m0 0h9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="15" r="3.4"/></svg>정지
               </button>
-              <button id="spin" aria-pressed="false" title="Pull the ball back after its first hop">
-                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4 4q14-7 16 4t-14 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 10-8 4 6 6z"/><circle cx="11" cy="8" r="3"/></svg>Spin
+              <button id="spin" aria-pressed="false" title="첫 바운스 뒤 공을 뒤로 끌어옵니다">
+                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4 4q14-7 16 4t-14 7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 10-8 4 6 6z"/><circle cx="11" cy="8" r="3"/></svg>백스핀
               </button>
             </div>
           </div>
           <div class="swingbar">
             <div class="bag">
-              <button id="club" title="Change club (↑ ↓)" aria-keyshortcuts="ArrowUp ArrowDown" aria-expanded="false" aria-controls="clubList">
+              <button id="club" title="클럽 바꾸기 (↑ ↓)" aria-keyshortcuts="ArrowUp ArrowDown" aria-expanded="false" aria-controls="clubList">
                 <svg class="club-art" viewBox="0 0 52 52" aria-hidden="true">
                   <circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" opacity=".55"/>
                   <path d="M10 16l5-5m-6 9 11-11m14 32 9-9m-6 10 5-5" stroke="currentColor" opacity=".55"/>
@@ -235,22 +235,22 @@
                   </g>
                   <path id="putter" d="M38 6 28 30H10v8h23v-8h-1L41 8Z"/>
                 </svg>
-                <span><small>Club <span id="clubRange"></span></small><span id="clubName"></span></span>
+                <span><small>클럽 <span id="clubRange"></span></small><span id="clubName"></span></span>
                 <svg class="chevron" viewBox="0 0 16 10" aria-hidden="true"><path d="m1 9 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
               </button>
-              <div id="clubList" role="group" aria-label="Choose club" hidden></div>
+              <div id="clubList" role="group" aria-label="클럽 선택" hidden></div>
             </div>
             <div class="aimbuttons">
-              <button id="left" aria-label="Aim left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 2-14 10 14 10-4-10z"/></svg></button>
-              <span><small>Aim</small><output id="angle"></output></span>
-              <button id="right" aria-label="Aim right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 2 14 10L6 22l4-10z"/></svg></button>
+              <button id="left" aria-label="왼쪽으로 조준"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 2-14 10 14 10-4-10z"/></svg></button>
+              <span><small>조준</small><output id="angle"></output></span>
+              <button id="right" aria-label="오른쪽으로 조준"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 2 14 10L6 22l4-10z"/></svg></button>
             </div>
             <div class="swing-meter" id="swingMeter" data-phase="idle">
-              <div class="meter-label"><strong id="swingPhase">Swing timing</strong><output id="powerVal"></output></div>
+              <div class="meter-label"><strong id="swingPhase">스윙 타이밍</strong><output id="powerVal"></output></div>
               <div class="meter-track" aria-hidden="true">
                 <i id="powerTarget"></i><i class="strike-zone"></i><i id="swingNeedle"></i>
               </div>
-              <span id="swingHint">Tap / Space · Gold then green</span>
+              <span id="swingHint">탭 / 스페이스 · 금색, 초록색 순서</span>
             </div>
             <button id="swing">
               <svg viewBox="0 0 36 42" aria-hidden="true">
@@ -258,7 +258,7 @@
                 <path d="M9 26q9 4 18 0l-6 5-2 9h-2l-2-9zM2 7l4 3-5-1zm29 3 4-3 1 2zM2 19l5-2-4 4zm28-2 5 2-1 2z"/>
                 <path d="M12 16h.1m1.9 3h.1m1.9-2h.1m1.9 4h.1m1.9-3h.1m1.9 2h.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               </svg>
-              <span>Start swing</span>
+              <span>스윙 시작</span>
             </button>
           </div>
         </div>
@@ -267,10 +267,10 @@
       <!-- local:builder --><section id="editor" hidden>
         <div class="edit-head">
           <div>
-            <small>COURSE BUILDER</small>
-            <h2>Design studio</h2>
+            <small>코스 편집기</small>
+            <h2>코스 설계</h2>
           </div>
-          <button id="back">Clubhouse ↗</button>
+          <button id="back">클럽하우스 ↗</button>
         </div>
         <div class="edit-grid">
           <div class="mapboard">
@@ -278,27 +278,27 @@
               id="plan"
               width="550"
               height="760"
-              aria-label="Interactive overhead course plan"
+              aria-label="편집 가능한 코스 평면도"
             ></canvas>
           </div>
           <div class="edit-panel">
-            <label>Course name<input id="cname" maxlength="50" /></label>
+            <label>코스 이름<input id="cname" maxlength="50" /></label>
             <div class="row">
-              <button id="newCourse">New course</button
-              ><button id="importCourse">Import</button
-              ><button id="exportCourse">Export</button
+              <button id="newCourse">새 코스</button
+              ><button id="importCourse">가져오기</button
+              ><button id="exportCourse">내보내기</button
               ><input id="file" type="file" accept=".json" hidden />
             </div>
             <hr />
-            <label>Hole<select id="holes"></select></label>
+            <label>홀<select id="holes"></select></label>
             <div class="row">
-              <button id="addHole">Add hole</button
-              ><button id="removeHole">Remove hole</button>
+              <button id="addHole">홀 추가</button
+              ><button id="removeHole">홀 삭제</button>
             </div>
             <div class="row">
-              <label>Hole name<input id="hname" maxlength="50" /></label
+              <label>홀 이름<input id="hname" maxlength="50" /></label
               ><label
-                >Par<select id="par">
+                >파<select id="par">
                   <option>3</option>
                   <option>4</option>
                   <option>5</option>
@@ -306,42 +306,42 @@
               >
             </div>
             <hr />
-            <label>Map tools</label>
+            <label>지도 도구</label>
             <div id="tools"></div>
             <p id="toolHint" class="hint"></p>
             <div id="terrainBrush" class="terrain-brush" hidden>
-              <label><span id="terrainHeightLabel">Height (yd)</span><input id="terrainHeight" type="number" value="24" step="1" /></label>
-              <label>Width (yd)<input id="terrainWidth" type="number" value="96" step="2" /></label>
-              <label>Length (yd)<input id="terrainLength" type="number" value="120" step="2" /></label>
+              <label><span id="terrainHeightLabel">높이 (야드)</span><input id="terrainHeight" type="number" value="24" step="1" /></label>
+              <label>너비 (야드)<input id="terrainWidth" type="number" value="96" step="2" /></label>
+              <label>길이 (야드)<input id="terrainLength" type="number" value="120" step="2" /></label>
             </div>
             <div class="row">
-              <button id="undo">Undo map edit</button>
-              <button id="previewHole">Preview hole in 3D</button>
+              <button id="undo">지도 편집 취소</button>
+              <button id="previewHole">홀 3D 미리보기</button>
             </div>
             <hr />
-            <button id="save" class="primary">Save course <b>↗</b></button>
+            <button id="save" class="primary">코스 저장 <b>↗</b></button>
             <p id="editMsg" role="status"></p>
           </div>
         </div>
       </section><!-- endlocal -->
     </main>
     <!-- local:builder --><dialog id="holePreview" aria-labelledby="previewTitle">
-      <h2 id="previewTitle">Hole preview</h2>
-      <canvas id="previewWorld" aria-label="3D flyover of the edited hole"></canvas>
+      <h2 id="previewTitle">홀 미리보기</h2>
+      <canvas id="previewWorld" aria-label="편집한 홀 3D 둘러보기"></canvas>
       <form method="dialog">
-        <button id="replayPreview" type="button">Replay flyover</button>
-        <button>Back to editor</button>
+        <button id="replayPreview" type="button">다시 둘러보기</button>
+        <button>편집기로 돌아가기</button>
       </form>
     </dialog><!-- endlocal -->
     <dialog id="routeCard" aria-labelledby="routeTitle">
-      <small>ASTRALINKS GOLF CLUB &nbsp; / &nbsp; MAINE</small>
-      <h2 id="routeTitle">Tideline Links</h2>
+      <small>아스트라링크스 골프클럽 &nbsp; / &nbsp; 메인주</small>
+      <h2 id="routeTitle">타이드라인 링크스</h2>
       <table>
-        <thead><tr><th>Hole</th><th>Par</th><th>Yd</th><th>The shot</th></tr></thead>
+        <thead><tr><th>홀</th><th>파</th><th>야드</th><th>공략법</th></tr></thead>
         <tbody></tbody>
         <tfoot></tfoot>
       </table>
-      <form method="dialog"><button class="primary">Back to clubhouse</button></form>
+      <form method="dialog"><button class="primary">클럽하우스로 돌아가기</button></form>
     </dialog>
     <dialog id="modal" aria-labelledby="modalTitle">
       <div id="modalHead">

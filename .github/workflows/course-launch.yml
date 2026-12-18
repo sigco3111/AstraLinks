@@ -13,7 +13,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  korean-static:
+    if: github.repository == 'sigco3111/AstraLinks'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:static
+      - run: node scripts/ko-qa.mjs
+
   core-browser:
+    # The unchanged English browser assertions target the upstream UI.
+    if: github.repository == 'gnulnx/AstraLinks'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -32,6 +49,8 @@ jobs:
       - run: npm run build:site
 
   boards-and-multiplayer:
+    # The unchanged English browser assertions target the upstream UI.
+    if: github.repository == 'gnulnx/AstraLinks'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -49,6 +68,8 @@ jobs:
       - run: node scripts/highlights-check.mjs
 
   render-stall:
+    # The unchanged English browser assertions target the upstream UI.
+    if: github.repository == 'gnulnx/AstraLinks'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

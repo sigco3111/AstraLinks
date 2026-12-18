@@ -165,9 +165,9 @@ export function drawMap(canvas, h, ball = null, full = false, view = null) {
   }
   if (full) {
     c.fillStyle = '#e7e3c5'
-    c.font = '13px monospace'
-    c.fillText('N ↑', 18, 26)
-    c.fillText('25 YD GRID', 18, k - 18)
+    c.font = '13px "Noto Sans KR Variable", monospace'
+    c.fillText('북 ↑', 18, 26)
+    c.fillText('25야드 격자', 18, k - 18)
   }
   return (px, py) => ({
     x: Math.max(-180, Math.min(180, Math.round((px - ox) / scale))),
@@ -232,7 +232,7 @@ export function yardageMap(canvas, clock = () => performance.now()) {
     gold = '#ffce66',
     ivory = '#fff7db'
   let hole, view, putting, start, target, trail, shot, range, cupUp = false
-  let aids = null, flow = []
+  let aids = null, flow = [], lastBall
   const motion = arrowMotion()
   const X = (p) => cupUp ? view.x(p) : p.x * view.scale + view.ox
   const Z = (p) => cupUp ? view.y(p) : p.z * view.scale + view.oz
@@ -310,6 +310,7 @@ export function yardageMap(canvas, clock = () => performance.now()) {
     ctx.stroke()
   }
   function paint(ball, now = clock()) {
+    lastBall = ball
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0)
     // Rotate the terrain and downhill arrows together. Draw the flag and yardage upright.
     ctx.save()
@@ -383,15 +384,19 @@ export function yardageMap(canvas, clock = () => performance.now()) {
     spot(ball, 5, 'white')
     // Leave the course clear at the top and bottom of the frame.
     const yards = shot ? distance(start, ball) : range
-    const units = aids?.feet ? Math.round(yards * 3) + ' FT' :
-      (yards < 10 ? yards.toFixed(1) : Math.round(yards)) + ' YD'
-    const text = aids && !shot ? 'MAX ' + units : units
-    ctx.font = 'bold 13px monospace'
+    const units = aids?.feet ? Math.round(yards * 3) + '피트' :
+      (yards < 10 ? yards.toFixed(1) : Math.round(yards)) + '야드'
+    const text = aids && !shot ? '최대 ' + units : units
+    ctx.font = 'bold 13px "Noto Sans KR Variable", monospace'
     ctx.fillStyle = ink
     ctx.fillRect(4, h - 22, ctx.measureText(text).width + 14, 19)
     ctx.fillStyle = shot ? ivory : gold
     ctx.fillText(text, 11, h - 8)
   }
+  // Canvas won't repaint on its own after a web font finishes loading.
+  document.fonts?.load('bold 13px "Noto Sans KR Variable"', '최대야드피트북격자')
+    .then(() => { if (view && lastBall) paint(lastBall) })
+    .catch(() => {})
   return {
     setAids(options) {
       aids = options

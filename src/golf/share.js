@@ -1,15 +1,16 @@
+import { koName } from './ko.js'
 import { tidelineFull, rankedCourses } from './course.js'
 import { holeArt } from './hole-art.js'
 
 const scoreText = (score, par) =>
   score === 1
-    ? 'Hole in one'
-    : (['Albatross', 'Eagle', 'Birdie', 'Par', 'Bogey', 'Double bogey'][score - par + 3] ??
-      (score === par ? 'Even par' : (score > par ? '+' : '') + (score - par)))
+    ? "홀인원"
+    : (["앨버트로스", "이글", "버디", "파", "보기", "더블 보기"][score - par + 3] ??
+      (score === par ? "이븐 파" : (score > par ? '+' : '') + (score - par)))
 
 // Leave the invitation fragment, player credentials and session state behind.
-export function scoreLink(course, round, date, origin = location.origin) {
-  const url = new URL('/', origin)
+export function scoreLink(course, round, date, origin = location.origin, basePath = '/') {
+  const url = new URL(basePath, origin)
   const hole = course.holes[0]
   const layout = tidelineFull.holes.find((h) => h.layout === hole.layout)?.layout
   if (date) url.searchParams.set('daily', date)
@@ -64,15 +65,15 @@ function drawCard(image, title, subtitle, score) {
   ctx.fillRect(0, 0, 1200, 630)
   ctx.fillStyle = '#ffcf63'
   ctx.fillRect(60, 65, 70, 7)
-  ctx.font = 'italic 800 46px "Barlow Condensed"'
-  ctx.fillText('ASTRALINKS   /   COASTAL GOLF', 60, 135)
+  ctx.font = 'italic 800 46px "Barlow Condensed", "Noto Sans KR Variable"'
+  ctx.fillText("ASTRALINKS   /   해안 골프", 60, 135)
   ctx.fillStyle = '#fff6d7'
-  ctx.font = 'italic 800 98px "Barlow Condensed"'
+  ctx.font = 'italic 800 98px "Barlow Condensed", "Noto Sans KR Variable"'
   ctx.fillText(title.toUpperCase(), 58, 285, 1060)
-  ctx.font = '34px "Space Mono"'
+  ctx.font = '34px "Space Mono", "Noto Sans KR Variable"'
   ctx.fillText(subtitle, 62, 352, 1060)
   ctx.fillStyle = '#ffcf63'
-  ctx.font = 'italic 800 92px "Barlow Condensed"'
+  ctx.font = 'italic 800 92px "Barlow Condensed", "Noto Sans KR Variable"'
   ctx.fillText(score.toUpperCase(), 60, 535, 1060)
   return canvas
 }
@@ -82,15 +83,16 @@ export function addSharing(wrap, course, round, date) {
   const total = player.scores.reduce((a, b) => a + b, 0)
   const par = course.holes.reduce((a, h) => a + h.par, 0)
   const single = course.holes.length === 1
-  const title = single ? course.holes[0].name : course.name
+  const title = koName(single ? course.holes[0].name : course.name)
   const subtitle =
-    (date ? 'Daily Hole  /  ' + date : single ? '1 hole' : course.holes.length + ' holes') +
-    '  ·  Par ' +
+    (date ? "오늘의 홀  /  " + date : single ? "1홀" : course.holes.length + "홀") +
+    "  ·  파 " +
     par
   const result =
-    total + ' ' + (total === 1 ? 'stroke' : 'strokes') + '  ·  ' + scoreText(total, par)
-  const url = scoreLink(course, round, date, import.meta.env.VITE_SHARE_ORIGIN || location.origin)
-  const text = '⛳ AstraLinks • ' + title + '\n' + subtitle + '\n' + result + '\nCan you beat me?'
+    total + '타' + '  ·  ' + scoreText(total, par)
+  const url = scoreLink(course, round, date, import.meta.env.VITE_SHARE_ORIGIN || location.origin,
+    new URL(import.meta.env.BASE_URL, location.href).pathname)
+  const text = '⛳ AstraLinks • ' + title + '\n' + subtitle + '\n' + result + "\n제 기록에 도전해 보세요!"
   const toolbar = document.createElement('div')
   toolbar.className = 'share-actions'
   const button = (label, fn) => {
@@ -102,34 +104,34 @@ export function addSharing(wrap, course, round, date) {
   const note = document.createElement('p')
   note.setAttribute('role', 'status')
   note.className = 'share-status'
-  button(navigator.share ? 'Share score' : 'Copy score', async () => {
+  button(navigator.share ? "기록 공유" : "기록 복사", async () => {
     try {
       if (navigator.share) await navigator.share({ title: 'AstraLinks', text, url })
       else {
         await navigator.clipboard.writeText(text + '\n' + url)
-        note.textContent = 'Score and link copied.'
+        note.textContent = "기록과 링크를 복사했습니다."
       }
     } catch (e) {
       if (e.name === 'AbortError') return
       const copy = document.createElement('textarea')
       copy.readOnly = true
       copy.value = text + '\n' + url
-      copy.setAttribute('aria-label', 'Copy this score and link')
+      copy.setAttribute('aria-label', "기록과 링크를 복사하세요")
       note.replaceChildren(copy)
       copy.select()
     }
   })
-  button('Save scorecard', async () => {
+  button("스코어카드 저장", async () => {
     try {
       const image = new Image()
       image.src = holeArt(course.holes[round.hole])
-      await Promise.all([image.decode(), document.fonts.ready])
+      await Promise.all([image.decode(), document.fonts.load('800 98px "Noto Sans KR Variable"', title + subtitle + result + '해안 골프')])
       const a = document.createElement('a')
       a.download = 'AstraLinks-' + (date || 'scorecard') + '.png'
       a.href = drawCard(image, title, subtitle, result).toDataURL('image/png')
       a.click()
     } catch {
-      note.textContent = 'Could not save the card. Try sharing the score instead.'
+      note.textContent = "카드를 저장하지 못했습니다. 대신 기록을 공유해 보세요."
     }
   })
   wrap.append(toolbar, note)

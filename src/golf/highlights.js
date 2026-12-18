@@ -1,3 +1,4 @@
+import { koName } from './ko.js'
 import { rankedCourses, distance, holeNumber } from './course.js'
 import { newRound, takeShot, sampleShot } from './round.js'
 
@@ -54,13 +55,13 @@ export function exhibitions() {
 
 export function caption(course, index, shot) {
   return (
-    'Hole ' +
+    '홀 ' +
     holeNumber(course, index) +
     ' · ' +
-    course.holes[index].name +
+    koName(course.holes[index].name) +
     ' · ' +
     Math.round(distance(shot.from, shot.to)) +
-    ' yd'
+    '야드'
   )
 }
 
